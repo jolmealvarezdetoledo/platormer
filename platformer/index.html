@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset='utf-8'><title>Platformer</title><style>body{margin:0;background:#222}canvas{display:block;margin:auto;background:#87ceeb}</style></head><body><canvas id=c width=800 height=450></canvas><script>
+const c=document.getElementById('c'),x=c.getContext('2d');let p={x:50,y:350,vx:0,vy:0};let keys={};let plats=[{x:0,y:420,w:800,h:30},{x:200,y:330,w:140,h:20},{x:430,y:260,w:140,h:20}],coin={x:470,y:220,r:8,t:false},score=0;
+onkeydown=e=>keys[e.key]=1;onkeyup=e=>keys[e.key]=0;
+function loop(){p.vx=(keys.ArrowRight||keys.d?3:0)-(keys.ArrowLeft||keys.a?3:0);p.vy+=.5;p.x+=p.vx;p.y+=p.vy;
+for(let pl of plats){if(p.x+20>pl.x&&p.x<pl.x+pl.w&&p.y+40>pl.y&&p.y+40<p.y+50&&p.vy>0){p.y=pl.y-40;p.vy=0;}}
+if((keys.ArrowUp||keys.w||keys[" "])&&p.vy==0)p.vy=-10;
+if(!coin.t&&Math.hypot((p.x+10)-coin.x,(p.y+20)-coin.y)<20){coin.t=true;score++;}
+x.clearRect(0,0,800,450);x.fillStyle='#6cf';x.fillRect(0,0,800,450);x.fillStyle='#654';plats.forEach(pl=>x.fillRect(pl.x,pl.y,pl.w,pl.h));if(!coin.t){x.fillStyle='gold';x.beginPath();x.arc(coin.x,coin.y,8,0,7);x.fill();}x.fillStyle='red';x.fillRect(p.x,p.y,20,40);x.fillStyle='black';x.fillText('Score:'+score,10,20);requestAnimationFrame(loop)}
+loop();
+</script></body></html>
